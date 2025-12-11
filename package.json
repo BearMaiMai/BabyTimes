@@ -1,12 +1,12 @@
 {
-  "name": "miniprogram-ts-sass-quickstart",
+  "name": "baby-times",
   "version": "1.0.0",
-  "description": "",
+  "description": "宝贝快点 - 婴儿时间记录小程序",
   "scripts": {
   },
-  "keywords": [],
+  "keywords": ["miniprogram", "baby", "timer", "wechat"],
   "author": "",
-  "license": "",
+  "license": "MIT",
   "dependencies": {
   },
   "devDependencies": {
