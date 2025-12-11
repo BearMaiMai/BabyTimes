@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="375" height="812" viewBox="0 0 375 812" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="headerGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="cardGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F8F9FA;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 阴影 -->
+    <filter id="cardShadow2">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.08"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="375" height="812" fill="#F5F7F6"/>
+  
+  <!-- 状态栏 -->
+  <rect width="375" height="44" fill="url(#headerGradient2)"/>
+  <text x="20" y="30" font-family="PingFang SC, sans-serif" font-size="12" fill="#FFFFFF" opacity="0.9">9:41</text>
+  <circle cx="340" cy="22" r="3" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="352" cy="22" r="3" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="364" cy="22" r="3" fill="#FFFFFF" opacity="0.9"/>
+  
+  <!-- 导航栏 -->
+  <rect y="44" width="375" height="44" fill="url(#headerGradient2)"/>
+  <text x="50" y="73" font-family="PingFang SC, sans-serif" font-size="18" fill="#FFFFFF">‹</text>
+  <text x="187.5" y="73" font-family="PingFang SC, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">设置</text>
+  
+  <!-- 提醒设置 -->
+  <g filter="url(#cardShadow2)">
+    <rect x="16" y="108" width="343" height="200" rx="12" fill="url(#cardGradient2)"/>
+    
+    <text x="32" y="133" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#95A5A6">提醒设置</text>
+    
+    <!-- 任务提醒开关 -->
+    <text x="32" y="170" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">任务提醒</text>
+    <text x="32" y="191" font-family="PingFang SC, sans-serif" font-size="12" fill="#95A5A6">完成任务时振动反馈</text>
+    <!-- 开关 - 开启状态 -->
+    <rect x="307" y="158" width="44" height="26" rx="13" fill="#5FB88F"/>
+    <circle cx="339" cy="171" r="11" fill="#FFFFFF"/>
+    
+    <!-- 分隔线 -->
+    <line x1="32" y1="210" x2="343" y2="210" stroke="#E8E8E8" stroke-width="1"/>
+    
+    <!-- 每日提醒 -->
+    <text x="32" y="240" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">每日提醒</text>
+    <text x="32" y="261" font-family="PingFang SC, sans-serif" font-size="12" fill="#95A5A6">每天定时提醒完成任务</text>
+    <rect x="307" y="228" width="44" height="26" rx="13" fill="#E8E8E8"/>
+    <circle cx="320" cy="241" r="11" fill="#FFFFFF"/>
+    
+    <!-- 分隔线 -->
+    <line x1="32" y1="280" x2="343" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+    
+    <!-- 提醒时间（禁用状态） -->
+    <text x="32" y="298" font-family="PingFang SC, sans-serif" font-size="16" fill="#BDC3C7">提醒时间</text>
+    <text x="319" y="298" font-family="PingFang SC, sans-serif" font-size="14" fill="#BDC3C7" text-anchor="end">09:00</text>
+    <text x="335" y="298" font-family="PingFang SC, sans-serif" font-size="16" fill="#E8E8E8">›</text>
+  </g>
+  
+  <!-- 数据管理 -->
+  <g filter="url(#cardShadow2)">
+    <rect x="16" y="328" width="343" height="200" rx="12" fill="url(#cardGradient2)"/>
+    
+    <text x="32" y="353" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#95A5A6">数据管理</text>
+    
+    <!-- 数据备份 -->
+    <g>
+      <text x="32" y="390" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">数据备份</text>
+      <text x="32" y="411" font-family="PingFang SC, sans-serif" font-size="12" fill="#95A5A6">备份到微信云端</text>
+      <text x="335" y="395" font-family="PingFang SC, sans-serif" font-size="16" fill="#BDC3C7">›</text>
+    </g>
+    
+    <!-- 分隔线 -->
+    <line x1="32" y1="430" x2="343" y2="430" stroke="#E8E8E8" stroke-width="1"/>
+    
+    <!-- 导出数据 -->
+    <g>
+      <text x="32" y="460" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">导出数据</text>
+      <text x="32" y="481" font-family="PingFang SC, sans-serif" font-size="12" fill="#95A5A6">导出为Excel文件</text>
+      <text x="335" y="465" font-family="PingFang SC, sans-serif" font-size="16" fill="#BDC3C7">›</text>
+    </g>
+    
+    <!-- 分隔线 -->
+    <line x1="32" y1="500" x2="343" y2="500" stroke="#E8E8E8" stroke-width="1"/>
+    
+    <!-- 清除缓存 -->
+    <g>
+      <text x="32" y="518" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">清除缓存</text>
+      <text x="310" y="518" font-family="PingFang SC, sans-serif" font-size="14" fill="#95A5A6" text-anchor="end">12.5 MB</text>
+      <text x="335" y="518" font-family="PingFang SC, sans-serif" font-size="16" fill="#BDC3C7">›</text>
+    </g>
+  </g>
+  
+  <!-- 显示设置 -->
+  <g filter="url(#cardShadow2)">
+    <rect x="16" y="548" width="343" height="130" rx="12" fill="url(#cardGradient2)"/>
+    
+    <text x="32" y="573" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#95A5A6">显示设置</text>
+    
+    <!-- 计时器默认模式 -->
+    <text x="32" y="610" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">计时器默认模式</text>
+    <text x="273" y="610" font-family="PingFang SC, sans-serif" font-size="14" fill="#95A5A6" text-anchor="end">正计时</text>
+    <text x="335" y="610" font-family="PingFang SC, sans-serif" font-size="16" fill="#BDC3C7">›</text>
+    
+    <!-- 分隔线 -->
+    <line x1="32" y1="630" x2="343" y2="630" stroke="#E8E8E8" stroke-width="1"/>
+    
+    <!-- 时钟样式 -->
+    <text x="32" y="660" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">时钟样式</text>
+    <text x="265" y="660" font-family="PingFang SC, sans-serif" font-size="14" fill="#95A5A6" text-anchor="end">模拟时钟</text>
+    <text x="335" y="660" font-family="PingFang SC, sans-serif" font-size="16" fill="#BDC3C7">›</text>
+  </g>
+  
+  <!-- 关于 -->
+  <g filter="url(#cardShadow2)">
+    <rect x="16" y="698" width="343" height="65" rx="12" fill="url(#cardGradient2)"/>
+    
+    <!-- 关于小程序 -->
+    <text x="32" y="730" font-family="PingFang SC, sans-serif" font-size="16" fill="#2C3E50">关于小程序</text>
+    <text x="270" y="730" font-family="PingFang SC, sans-serif" font-size="14" fill="#95A5A6" text-anchor="end">v1.0.0</text>
+    <text x="335" y="730" font-family="PingFang SC, sans-serif" font-size="16" fill="#BDC3C7">›</text>
+  </g>
+  
+  <!-- 底部导航栏 -->
+  <rect y="748" width="375" height="64" fill="#FFFFFF" filter="url(#cardShadow2)"/>
+  
+  <!-- Tab 1: 首页 -->
+  <g opacity="0.5">
+    <circle cx="62.5" cy="774" r="24" fill="#E8F5E9"/>
+    <text x="62.5" y="782" font-family="PingFang SC, sans-serif" font-size="20" fill="#5FB88F" text-anchor="middle">⏱️</text>
+    <text x="62.5" y="803" font-family="PingFang SC, sans-serif" font-size="11" fill="#95A5A6" text-anchor="middle">时间管理</text>
+  </g>
+  
+  <!-- Tab 2: 设置（当前选中） -->
+  <g>
+    <circle cx="187.5" cy="774" r="24" fill="#FF9800"/>
+    <text x="187.5" y="782" font-family="PingFang SC, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle">⏰</text>
+    <text x="187.5" y="803" font-family="PingFang SC, sans-serif" font-size="11" font-weight="600" fill="#FF9800" text-anchor="middle">设置</text>
+  </g>
+  
+  <!-- Tab 3: 我的 -->
+  <g opacity="0.5">
+    <circle cx="312.5" cy="774" r="24" fill="#E8F5E9"/>
+    <text x="312.5" y="782" font-family="PingFang SC, sans-serif" font-size="20" fill="#5FB88F" text-anchor="middle">👤</text>
+    <text x="312.5" y="803" font-family="PingFang SC, sans-serif" font-size="11" fill="#95A5A6" text-anchor="middle">我的</text>
+  </g>
+  
+  <!-- iPhone 底部安全区域指示 -->
+  <rect y="808" width="375" height="4" fill="#000000" opacity="0.05" rx="2"/>
+</svg>

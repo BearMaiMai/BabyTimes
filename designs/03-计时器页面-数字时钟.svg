@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="375" height="812" viewBox="0 0 375 812" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="buttonShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="4"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.2"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 数字发光效果 -->
+    <filter id="numberGlow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.5"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="375" height="812" fill="#E8F0ED"/>
+  
+  <!-- 顶部导航栏 -->
+  <g id="topNavBar">
+    <rect width="375" height="88" fill="#FFFFFF"/>
+    <line x1="0" y1="88" x2="375" y2="88" stroke="#E8E8E8" stroke-width="0.5"/>
+    
+    <!-- 返回按钮 -->
+    <g id="backButton" transform="translate(20, 52)">
+      <path d="M15 8 L5 18 L15 28" stroke="#333333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    
+    <!-- 标题 -->
+    <text x="187.5" y="70" font-family="PingFang SC" font-size="18" font-weight="600" fill="#333333" text-anchor="middle">计时器</text>
+    
+    <!-- 页面指示器 -->
+    <text x="187.5" y="45" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">3/4</text>
+    
+    <!-- 更多按钮 -->
+    <g id="moreButton" transform="translate(300, 52)">
+      <circle cx="0" cy="0" r="2.5" fill="#999999"/>
+      <circle cx="8" cy="0" r="2.5" fill="#999999"/>
+      <circle cx="16" cy="0" r="2.5" fill="#999999"/>
+    </g>
+    
+    <!-- 历史记录按钮 -->
+    <g id="historyButton" transform="translate(340, 52)">
+      <circle cx="0" cy="0" r="16" fill="#F0F0F0"/>
+      <path d="M-6 -8 L-6 2 L2 2" stroke="#666666" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-8 0 A 8 8 0 1 1 8 0" stroke="#666666" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  
+  <!-- 主内容区域 -->
+  <g id="mainContent" transform="translate(0, 88)">
+    
+    <!-- 数字时钟显示 -->
+    <g id="digitalClock" transform="translate(187.5, 300)">
+      <!-- 数字显示（超大号） -->
+      <g filter="url(#numberGlow)">
+        <!-- 小时：00 -->
+        <text x="-100" y="0" font-family="DIN" font-size="96" font-weight="bold" fill="#333333" text-anchor="middle">00</text>
+        
+        <!-- 冒号 -->
+        <text x="-20" y="0" font-family="DIN" font-size="96" font-weight="bold" fill="#5FB88F" text-anchor="middle">:</text>
+        
+        <!-- 分钟：00 -->
+        <text x="50" y="0" font-family="DIN" font-size="96" font-weight="bold" fill="#333333" text-anchor="middle">00</text>
+        
+        <!-- 冒号 -->
+        <text x="130" y="0" font-family="DIN" font-size="96" font-weight="bold" fill="#5FB88F" text-anchor="middle">.</text>
+        
+        <!-- 秒钟：00 (稍小) -->
+        <text x="175" y="0" font-family="DIN" font-size="64" font-weight="bold" fill="#999999" text-anchor="start">00</text>
+      </g>
+    </g>
+    
+    <!-- 滑动指示器 -->
+    <g id="pageIndicator" transform="translate(187.5, 520)">
+      <circle cx="-20" cy="0" r="4" fill="#5FB88F"/>
+      <circle cx="0" cy="0" r="4" fill="#D9D9D9"/>
+    </g>
+    
+    <!-- 控制按钮 -->
+    <g id="controlButtons" transform="translate(62.5, 560)">
+      <!-- 重置按钮 -->
+      <g id="resetButton" filter="url(#buttonShadow)">
+        <circle cx="0" cy="0" r="50" fill="#E8F0ED"/>
+        <text x="0" y="8" font-family="PingFang SC" font-size="16" font-weight="500" fill="#5FB88F" text-anchor="middle">重置</text>
+      </g>
+      
+      <!-- 开始按钮 -->
+      <g id="startButton" filter="url(#buttonShadow)" transform="translate(187.5, 0)">
+        <circle cx="0" cy="0" r="60" fill="#5FB88F"/>
+        <text x="0" y="8" font-family="PingFang SC" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">开始</text>
+      </g>
+    </g>
+    
+    <!-- 计时模式切换 -->
+    <g id="timerModeSwitch" transform="translate(62.5, 660)">
+      <!-- 正计时按钮（选中） -->
+      <g id="timerMode">
+        <rect width="110" height="44" rx="22" fill="#5FB88F"/>
+        <circle cx="30" cy="22" r="12" fill="#FFFFFF"/>
+        <path d="M30 14 L30 22 L35 27" stroke="#5FB88F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="70" y="28" font-family="PingFang SC" font-size="14" fill="#FFFFFF" text-anchor="middle">正计时</text>
+      </g>
+      
+      <!-- 倒计时按钮 -->
+      <g id="countdownMode" transform="translate(140, 0)">
+        <rect width="110" height="44" rx="22" fill="#F0F0F0"/>
+        <circle cx="30" cy="22" r="12" fill="#999999"/>
+        <path d="M30 30 L30 22 L35 17" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="70" y="28" font-family="PingFang SC" font-size="14" fill="#999999" text-anchor="middle">倒计时</text>
+      </g>
+    </g>
+    
+    <!-- 总时长显示 -->
+    <text x="187.5" y="730" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">总时长：3分钟</text>
+  </g>
+  
+  <!-- 底部安全区 -->
+  <rect y="796" width="375" height="16" fill="#E8F0ED"/>
+  
+</svg>

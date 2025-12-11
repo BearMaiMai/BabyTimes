@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="375" height="812" viewBox="0 0 375 812" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义渐变和样式 -->
+  <defs>
+    <!-- 主色调渐变 -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#5FB88F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4A9D7A;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 卡片阴影 -->
+    <filter id="cardShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.1"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 按钮阴影 -->
+    <filter id="buttonShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.2"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="375" height="812" fill="#F7F8FA"/>
+  
+  <!-- 顶部导航栏 -->
+  <g id="topNavBar">
+    <!-- 导航栏背景 -->
+    <rect width="375" height="88" fill="#FFFFFF"/>
+    <line x1="0" y1="88" x2="375" y2="88" stroke="#E8E8E8" stroke-width="0.5"/>
+    
+    <!-- 状态栏（时间、信号等） -->
+    <text x="20" y="30" font-family="PingFang SC" font-size="12" fill="#333333">14:48</text>
+    <text x="355" y="30" font-family="PingFang SC" font-size="12" fill="#333333" text-anchor="end">100%</text>
+    
+    <!-- 导航栏内容 -->
+    <text x="187.5" y="70" font-family="PingFang SC" font-size="18" font-weight="600" fill="#333333" text-anchor="middle">宝贝快点</text>
+    
+    <!-- 更多按钮 -->
+    <g id="moreButton" transform="translate(320, 52)">
+      <circle cx="0" cy="0" r="3" fill="#999999"/>
+      <circle cx="10" cy="0" r="3" fill="#999999"/>
+      <circle cx="20" cy="0" r="3" fill="#999999"/>
+    </g>
+    
+    <!-- 通知按钮 -->
+    <g id="notificationButton" transform="translate(280, 52)">
+      <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#999999" transform="scale(0.7) translate(-12, -12)"/>
+      <!-- 未读数角标 -->
+      <circle cx="10" cy="-5" r="6" fill="#F5222D"/>
+      <text x="10" y="-2" font-family="Arial" font-size="8" fill="#FFFFFF" text-anchor="middle">2</text>
+    </g>
+  </g>
+  
+  <!-- 主内容区域 -->
+  <g id="mainContent" transform="translate(0, 88)">
+    
+    <!-- 数据概览卡片 -->
+    <g id="statsCard" filter="url(#cardShadow)">
+      <rect x="16" y="16" width="343" height="100" rx="12" fill="#FFFFFF"/>
+      
+      <!-- 今日完成 -->
+      <g id="todayCompleted" transform="translate(45, 40)">
+        <text x="30" y="20" font-family="DIN" font-size="32" font-weight="bold" fill="#5FB88F" text-anchor="middle">3</text>
+        <text x="30" y="45" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">今日完成</text>
+      </g>
+      
+      <!-- 分隔线 -->
+      <line x1="130" y1="48" x2="130" y2="88" stroke="#E8E8E8" stroke-width="1"/>
+      
+      <!-- 任务总数 -->
+      <g id="totalTasks" transform="translate(160, 40)">
+        <text x="30" y="20" font-family="DIN" font-size="32" font-weight="bold" fill="#333333" text-anchor="middle">7</text>
+        <text x="30" y="45" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">任务总数</text>
+      </g>
+      
+      <!-- 分隔线 -->
+      <line x1="245" y1="48" x2="245" y2="88" stroke="#E8E8E8" stroke-width="1"/>
+      
+      <!-- 今日完成度 -->
+      <g id="completionRate" transform="translate(275, 40)">
+        <!-- 环形进度条背景 -->
+        <circle cx="30" cy="10" r="16" fill="none" stroke="#E8E8E8" stroke-width="3"/>
+        <!-- 环形进度条 -->
+        <circle cx="30" cy="10" r="16" fill="none" stroke="#5FB88F" stroke-width="3" 
+                stroke-dasharray="43 100" stroke-dashoffset="25" 
+                transform="rotate(-90 30 10)" stroke-linecap="round"/>
+        <text x="30" y="15" font-family="DIN" font-size="12" font-weight="bold" fill="#5FB88F" text-anchor="middle">43%</text>
+        <text x="30" y="45" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">今日完成度</text>
+      </g>
+    </g>
+    
+    <!-- 任务列表标题 -->
+    <g id="taskListHeader" transform="translate(16, 140)">
+      <text x="0" y="0" font-family="PingFang SC" font-size="16" font-weight="600" fill="#333333">任务列表</text>
+      <g id="editButton" transform="translate(300, -8)">
+        <rect width="50" height="28" rx="14" fill="#F0F0F0"/>
+        <text x="25" y="18" font-family="PingFang SC" font-size="13" fill="#666666" text-anchor="middle">编排</text>
+      </g>
+    </g>
+    
+    <!-- 任务卡片网格 -->
+    <g id="taskGrid" transform="translate(16, 170)">
+      
+      <!-- 第一行：已完成任务 -->
+      <!-- 喂奶 -->
+      <g id="task1" filter="url(#cardShadow)">
+        <rect width="105" height="120" rx="12" fill="#5FB88F"/>
+        <!-- 图标 -->
+        <text x="52.5" y="45" font-size="40" text-anchor="middle">🍼</text>
+        <!-- 任务名称 -->
+        <text x="52.5" y="75" font-family="PingFang SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">喂奶</text>
+        <!-- 时长 -->
+        <text x="52.5" y="95" font-family="PingFang SC" font-size="13" fill="#FFFFFF" opacity="0.8" text-anchor="middle">3分钟</text>
+        <!-- 完成标记 -->
+        <circle cx="85" cy="20" r="10" fill="#FFFFFF"/>
+        <path d="M82 20 L85 23 L90 17" stroke="#5FB88F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      
+      <!-- 穿衣整理 -->
+      <g id="task2" filter="url(#cardShadow)" transform="translate(119, 0)">
+        <rect width="105" height="120" rx="12" fill="#5FB88F"/>
+        <text x="52.5" y="45" font-size="40" text-anchor="middle">👕</text>
+        <text x="52.5" y="75" font-family="PingFang SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">穿衣整理</text>
+        <text x="52.5" y="95" font-family="PingFang SC" font-size="13" fill="#FFFFFF" opacity="0.8" text-anchor="middle">8分钟</text>
+        <circle cx="85" cy="20" r="10" fill="#FFFFFF"/>
+        <path d="M82 20 L85 23 L90 17" stroke="#5FB88F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      
+      <!-- 刷牙洗脸 -->
+      <g id="task3" filter="url(#cardShadow)" transform="translate(238, 0)">
+        <rect width="105" height="120" rx="12" fill="#5FB88F"/>
+        <text x="52.5" y="45" font-size="40" text-anchor="middle">🦷</text>
+        <text x="52.5" y="75" font-family="PingFang SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">刷牙洗脸</text>
+        <text x="52.5" y="95" font-family="PingFang SC" font-size="13" fill="#FFFFFF" opacity="0.8" text-anchor="middle">5分钟</text>
+        <circle cx="85" cy="20" r="10" fill="#FFFFFF"/>
+        <path d="M82 20 L85 23 L90 17" stroke="#5FB88F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      
+      <!-- 第二行：未完成任务 -->
+      <!-- 吃早餐 -->
+      <g id="task4" filter="url(#cardShadow)" transform="translate(0, 134)">
+        <rect width="105" height="120" rx="12" fill="#E8E8E8"/>
+        <text x="52.5" y="45" font-size="40" text-anchor="middle" opacity="0.5">🥣</text>
+        <text x="52.5" y="75" font-family="PingFang SC" font-size="15" font-weight="500" fill="#999999" text-anchor="middle">吃早餐</text>
+        <text x="52.5" y="95" font-family="PingFang SC" font-size="13" fill="#999999" opacity="0.6" text-anchor="middle">15分钟</text>
+      </g>
+      
+      <!-- 午饭 -->
+      <g id="task5" filter="url(#cardShadow)" transform="translate(119, 134)">
+        <rect width="105" height="120" rx="12" fill="#E8E8E8"/>
+        <text x="52.5" y="45" font-size="40" text-anchor="middle" opacity="0.5">🍚</text>
+        <text x="52.5" y="75" font-family="PingFang SC" font-size="15" font-weight="500" fill="#999999" text-anchor="middle">午饭</text>
+        <text x="52.5" y="95" font-family="PingFang SC" font-size="13" fill="#999999" opacity="0.6" text-anchor="middle">20分钟</text>
+      </g>
+      
+      <!-- 晚饭 -->
+      <g id="task6" filter="url(#cardShadow)" transform="translate(238, 134)">
+        <rect width="105" height="120" rx="12" fill="#E8E8E8"/>
+        <text x="52.5" y="45" font-size="40" text-anchor="middle" opacity="0.5">🍱</text>
+        <text x="52.5" y="75" font-family="PingFang SC" font-size="15" font-weight="500" fill="#999999" text-anchor="middle">晚饭</text>
+        <text x="52.5" y="95" font-family="PingFang SC" font-size="13" fill="#999999" opacity="0.6" text-anchor="middle">20分钟</text>
+      </g>
+      
+      <!-- 第三行 -->
+      <!-- 亲子阅读 -->
+      <g id="task7" filter="url(#cardShadow)" transform="translate(0, 268)">
+        <rect width="105" height="120" rx="12" fill="#E8E8E8"/>
+        <text x="52.5" y="45" font-size="40" text-anchor="middle" opacity="0.5">📖</text>
+        <text x="52.5" y="75" font-family="PingFang SC" font-size="15" font-weight="500" fill="#999999" text-anchor="middle">亲子阅读</text>
+        <text x="52.5" y="95" font-family="PingFang SC" font-size="13" fill="#999999" opacity="0.6" text-anchor="middle">20分钟</text>
+      </g>
+      
+      <!-- 新增任务按钮 -->
+      <g id="addTaskButton" filter="url(#cardShadow)" transform="translate(119, 268)">
+        <rect width="105" height="120" rx="12" fill="#F5D547"/>
+        <!-- 加号图标 -->
+        <line x1="52.5" y1="40" x2="52.5" y2="60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <line x1="42.5" y1="50" x2="62.5" y2="50" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">新增任务</text>
+      </g>
+    </g>
+    
+    <!-- 快捷计时区域 -->
+    <g id="quickTimerSection" transform="translate(16, 602)">
+      <!-- 标题 -->
+      <text x="0" y="0" font-family="PingFang SC" font-size="16" font-weight="600" fill="#333333">快捷计时</text>
+      <text x="343" y="0" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="end">一次点击，马上开始</text>
+      
+      <!-- 快捷按钮 -->
+      <g id="quickButtons" transform="translate(0, 20)">
+        <!-- 1分钟 -->
+        <g id="quick1min" filter="url(#buttonShadow)">
+          <rect width="105" height="48" rx="24" fill="#FFB3B3"/>
+          <text x="52.5" y="31" font-family="PingFang SC" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle">1分钟</text>
+        </g>
+        
+        <!-- 5分钟 -->
+        <g id="quick5min" filter="url(#buttonShadow)" transform="translate(119, 0)">
+          <rect width="105" height="48" rx="24" fill="#F5D547"/>
+          <text x="52.5" y="31" font-family="PingFang SC" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle">5分钟</text>
+        </g>
+        
+        <!-- 10分钟 -->
+        <g id="quick10min" filter="url(#buttonShadow)" transform="translate(238, 0)">
+          <rect width="105" height="48" rx="24" fill="#FFA940"/>
+          <text x="52.5" y="31" font-family="PingFang SC" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle">10分钟</text>
+        </g>
+      </g>
+    </g>
+    
+  </g>
+  
+  <!-- 底部Tab栏 -->
+  <g id="bottomTabBar" transform="translate(0, 728)">
+    <!-- Tab栏背景 -->
+    <rect width="375" height="84" fill="#FFFFFF"/>
+    <line x1="0" y1="0" x2="375" y2="0" stroke="#E8E8E8" stroke-width="0.5"/>
+    
+    <!-- 时间管理 Tab (选中) -->
+    <g id="tab1" transform="translate(62.5, 16)">
+      <circle cx="0" cy="0" r="20" fill="#E8F0ED"/>
+      <path d="M-8 -2 A 8 8 0 0 0 -8 2 L -2 2 L -2 8 L 2 8 L 2 2 L 8 2 A 8 8 0 0 0 8 -2 Z" fill="#5FB88F"/>
+      <text x="0" y="30" font-family="PingFang SC" font-size="12" fill="#5FB88F" text-anchor="middle">时间管理</text>
+    </g>
+    
+    <!-- 设置 Tab -->
+    <g id="tab2" transform="translate(187.5, 16)">
+      <circle cx="0" cy="0" r="20" fill="transparent"/>
+      <path d="M-6 -8 L-6 8 M6 -8 L6 8 M-8 -6 L8 -6 M-8 6 L8 6" stroke="#CCCCCC" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text x="0" y="30" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="middle">设置</text>
+    </g>
+    
+    <!-- 我的 Tab -->
+    <g id="tab3" transform="translate(312.5, 16)">
+      <circle cx="0" cy="0" r="20" fill="transparent"/>
+      <circle cx="0" cy="-3" r="4" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+      <path d="M-6 8 Q -6 3 0 3 Q 6 3 6 8" fill="none" stroke="#CCCCCC" stroke-width="2" stroke-linecap="round"/>
+      <text x="0" y="30" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="middle">我的</text>
+    </g>
+    
+    <!-- iPhone X 底部安全区 -->
+    <rect y="68" width="375" height="16" fill="#FFFFFF"/>
+  </g>
+  
+  <!-- 交互提示标注（仅用于演示） -->
+  <g id="interactionHints" opacity="0">
+    <!-- 点击区域示例 -->
+    <rect x="16" y="204" width="343" height="388" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-dasharray="5,5"/>
+    <text x="187.5" y="230" font-family="Arial" font-size="14" fill="#FF6B6B" text-anchor="middle">↑ 点击任务卡片进入计时器</text>
+  </g>
+  
+</svg>

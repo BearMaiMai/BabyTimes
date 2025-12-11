@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="375" height="812" viewBox="0 0 375 812" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 卡片阴影 -->
+    <filter id="cardShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.1"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 勋章发光效果 -->
+    <filter id="badgeGlow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+      <feOffset dx="0" dy="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.8"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 金色渐变（传奇） -->
+    <linearGradient id="legendaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 紫色渐变（史诗） -->
+    <linearGradient id="epicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9B59B6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8E44AD;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 蓝色渐变（稀有） -->
+    <linearGradient id="rareGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="375" height="812" fill="#F7F8FA"/>
+  
+  <!-- 顶部导航栏 -->
+  <g id="topNavBar">
+    <rect width="375" height="88" fill="#FFFFFF"/>
+    <line x1="0" y1="88" x2="375" y2="88" stroke="#E8E8E8" stroke-width="0.5"/>
+    
+    <!-- 返回按钮 -->
+    <g id="backButton" transform="translate(20, 52)">
+      <path d="M15 8 L5 18 L15 28" stroke="#333333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    
+    <!-- 标题 -->
+    <text x="187.5" y="70" font-family="PingFang SC" font-size="18" font-weight="600" fill="#333333" text-anchor="middle">我的勋章</text>
+    
+    <!-- 筛选按钮 -->
+    <g id="filterButton" transform="translate(320, 52)">
+      <rect x="-25" y="-12" width="50" height="24" rx="12" fill="#F0F0F0"/>
+      <text x="0" y="3" font-family="PingFang SC" font-size="12" fill="#666666" text-anchor="middle">筛选</text>
+    </g>
+  </g>
+  
+  <!-- 主内容区域 -->
+  <g id="mainContent" transform="translate(0, 88)">
+    
+    <!-- 统计卡片 -->
+    <g id="statsCard" filter="url(#cardShadow)" transform="translate(16, 16)">
+      <rect width="343" height="90" rx="12" fill="#FFFFFF"/>
+      
+      <!-- 总勋章数 -->
+      <g transform="translate(45, 28)">
+        <text x="0" y="0" font-family="DIN" font-size="28" font-weight="bold" fill="#5FB88F" text-anchor="middle">8</text>
+        <text x="0" y="20" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="middle">已获得</text>
+      </g>
+      
+      <line x1="110" y1="28" x2="110" y2="62" stroke="#E8E8E8" stroke-width="1"/>
+      
+      <!-- 总数 -->
+      <g transform="translate(180, 28)">
+        <text x="0" y="0" font-family="DIN" font-size="28" font-weight="bold" fill="#333333" text-anchor="middle">32</text>
+        <text x="0" y="20" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="middle">勋章总数</text>
+      </g>
+      
+      <line x1="245" y1="28" x2="245" y2="62" stroke="#E8E8E8" stroke-width="1"/>
+      
+      <!-- 解锁率 -->
+      <g transform="translate(290, 28)">
+        <text x="0" y="0" font-family="DIN" font-size="28" font-weight="bold" fill="#FFA500" text-anchor="middle">25%</text>
+        <text x="0" y="20" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="middle">解锁率</text>
+      </g>
+    </g>
+    
+    <!-- 勋章分类Tab -->
+    <g id="categoryTabs" transform="translate(16, 130)">
+      <g id="allTab">
+        <rect width="54" height="32" rx="16" fill="#5FB88F"/>
+        <text x="27" y="21" font-family="PingFang SC" font-size="13" fill="#FFFFFF" text-anchor="middle">全部</text>
+      </g>
+      
+      <g id="persistenceTab" transform="translate(62, 0)">
+        <rect width="54" height="32" rx="16" fill="#F0F0F0"/>
+        <text x="27" y="21" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">坚持</text>
+      </g>
+      
+      <g id="taskTab" transform="translate(124, 0)">
+        <rect width="54" height="32" rx="16" fill="#F0F0F0"/>
+        <text x="27" y="21" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">任务</text>
+      </g>
+      
+      <g id="timeTab" transform="translate(186, 0)">
+        <rect width="54" height="32" rx="16" fill="#F0F0F0"/>
+        <text x="27" y="21" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">时间</text>
+      </g>
+      
+      <g id="specialTab" transform="translate(248, 0)">
+        <rect width="54" height="32" rx="16" fill="#F0F0F0"/>
+        <text x="27" y="21" font-family="PingFang SC" font-size="13" fill="#999999" text-anchor="middle">特殊</text>
+      </g>
+    </g>
+    
+    <!-- 勋章网格 -->
+    <g id="badgeGrid" transform="translate(16, 186)">
+      
+      <!-- 第一行 -->
+      <!-- 勋章1：新手上路（已获得，普通） -->
+      <g id="badge1" filter="url(#cardShadow)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+        
+        <!-- 勋章图标 -->
+        <circle cx="52.5" cy="45" r="28" fill="#52C41A"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle">🎖️</text>
+        
+        <!-- 勋章名称 -->
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#333333" text-anchor="middle">新手上路</text>
+        
+        <!-- 获得时间 -->
+        <text x="52.5" y="103" font-family="PingFang SC" font-size="11" fill="#999999" text-anchor="middle">2天前</text>
+        
+        <!-- 稀有度标识 -->
+        <rect x="8" y="8" width="38" height="16" rx="8" fill="#95DE64"/>
+        <text x="27" y="19" font-family="PingFang SC" font-size="10" fill="#FFFFFF" text-anchor="middle">普通</text>
+      </g>
+      
+      <!-- 勋章2：连续3天（已获得，稀有） -->
+      <g id="badge2" filter="url(#cardShadow)" transform="translate(119, 0)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="url(#rareGradient)" stroke-width="2"/>
+        
+        <circle cx="52.5" cy="45" r="28" fill="url(#rareGradient)"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle">🔥</text>
+        
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#333333" text-anchor="middle">连续3天</text>
+        <text x="52.5" y="103" font-family="PingFang SC" font-size="11" fill="#999999" text-anchor="middle">昨天</text>
+        
+        <rect x="8" y="8" width="38" height="16" rx="8" fill="url(#rareGradient)"/>
+        <text x="27" y="19" font-family="PingFang SC" font-size="10" fill="#FFFFFF" text-anchor="middle">稀有</text>
+      </g>
+      
+      <!-- 勋章3：连续7天（未获得） -->
+      <g id="badge3" filter="url(#cardShadow)" transform="translate(238, 0)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="#E8E8E8" stroke-width="2"/>
+        
+        <circle cx="52.5" cy="45" r="28" fill="#E8E8E8"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle" opacity="0.3">🏆</text>
+        
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#999999" text-anchor="middle">连续7天</text>
+        
+        <!-- 进度条 -->
+        <g transform="translate(15, 95)">
+          <rect width="75" height="4" rx="2" fill="#E8E8E8"/>
+          <rect width="45" height="4" rx="2" fill="#5FB88F"/>
+        </g>
+        <text x="52.5" y="110" font-family="PingFang SC" font-size="11" fill="#5FB88F" text-anchor="middle">60% (再坚持3天)</text>
+        
+        <rect x="8" y="8" width="38" height="16" rx="8" fill="#E8E8E8"/>
+        <text x="27" y="19" font-family="PingFang SC" font-size="10" fill="#999999" text-anchor="middle">稀有</text>
+      </g>
+      
+      <!-- 第二行 -->
+      <!-- 勋章4：初出茅庐（已获得，普通） -->
+      <g id="badge4" filter="url(#cardShadow)" transform="translate(0, 144)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+        
+        <circle cx="52.5" cy="45" r="28" fill="#52C41A"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle">🌱</text>
+        
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#333333" text-anchor="middle">初出茅庐</text>
+        <text x="52.5" y="103" font-family="PingFang SC" font-size="11" fill="#999999" text-anchor="middle">3天前</text>
+        
+        <rect x="8" y="8" width="38" height="16" rx="8" fill="#95DE64"/>
+        <text x="27" y="19" font-family="PingFang SC" font-size="10" fill="#FFFFFF" text-anchor="middle">普通</text>
+      </g>
+      
+      <!-- 勋章5：满月庆祝（已获得，史诗） -->
+      <g id="badge5" filter="url(#badgeGlow)" transform="translate(119, 144)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="url(#epicGradient)" stroke-width="3"/>
+        
+        <circle cx="52.5" cy="45" r="28" fill="url(#epicGradient)"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle">🎂</text>
+        
+        <!-- 光芒效果 -->
+        <g opacity="0.3">
+          <line x1="52.5" y1="17" x2="52.5" y2="25" stroke="url(#epicGradient)" stroke-width="2"/>
+          <line x1="52.5" y1="65" x2="52.5" y2="73" stroke="url(#epicGradient)" stroke-width="2"/>
+          <line x1="24.5" y1="45" x2="32.5" y2="45" stroke="url(#epicGradient)" stroke-width="2"/>
+          <line x1="72.5" y1="45" x2="80.5" y2="45" stroke="url(#epicGradient)" stroke-width="2"/>
+        </g>
+        
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#333333" text-anchor="middle">满月庆祝</text>
+        <text x="52.5" y="103" font-family="PingFang SC" font-size="11" fill="#999999" text-anchor="middle">1周前</text>
+        
+        <rect x="8" y="8" width="38" height="16" rx="8" fill="url(#epicGradient)"/>
+        <text x="27" y="19" font-family="PingFang SC" font-size="10" fill="#FFFFFF" text-anchor="middle">史诗</text>
+      </g>
+      
+      <!-- 勋章6：未解锁 -->
+      <g id="badge6" filter="url(#cardShadow)" transform="translate(238, 144)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="#E8E8E8" stroke-width="2"/>
+        
+        <circle cx="52.5" cy="45" r="28" fill="#E8E8E8"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle" opacity="0.3">❓</text>
+        
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#999999" text-anchor="middle">未解锁</text>
+        <text x="52.5" y="103" font-family="PingFang SC" font-size="11" fill="#CCCCCC" text-anchor="middle">完成XX任务</text>
+      </g>
+      
+      <!-- 第三行 -->
+      <!-- 勋章7：喂养专家（已获得，稀有） -->
+      <g id="badge7" filter="url(#cardShadow)" transform="translate(0, 288)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="url(#rareGradient)" stroke-width="2"/>
+        
+        <circle cx="52.5" cy="45" r="28" fill="url(#rareGradient)"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle">🍼</text>
+        
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#333333" text-anchor="middle">喂养专家</text>
+        <text x="52.5" y="103" font-family="PingFang SC" font-size="11" fill="#999999" text-anchor="middle">5天前</text>
+        
+        <rect x="8" y="8" width="38" height="16" rx="8" fill="url(#rareGradient)"/>
+        <text x="27" y="19" font-family="PingFang SC" font-size="10" fill="#FFFFFF" text-anchor="middle">稀有</text>
+      </g>
+      
+      <!-- 勋章8：百日坚持（传奇，未获得但接近） -->
+      <g id="badge8" filter="url(#cardShadow)" transform="translate(119, 288)">
+        <rect width="105" height="130" rx="12" fill="#FFFFFF"/>
+        <rect x="2" y="2" width="101" height="126" rx="10" fill="none" stroke="url(#legendaryGradient)" stroke-width="2" stroke-dasharray="4,2"/>
+        
+        <circle cx="52.5" cy="45" r="28" fill="#F5F5F5"/>
+        <text x="52.5" y="55" font-size="32" text-anchor="middle" opacity="0.5">👑</text>
+        
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="13" font-weight="500" fill="#999999" text-anchor="middle">百日坚持</text>
+        
+        <!-- 进度条 -->
+        <g transform="translate(15, 95)">
+          <rect width="75" height="4" rx="2" fill="#E8E8E8"/>
+          <rect width="68" height="4" rx="2" fill="url(#legendaryGradient)"/>
+        </g>
+        <text x="52.5" y="110" font-family="PingFang SC" font-size="11" fill="#FFA500" text-anchor="middle">90% (还差10天)</text>
+        
+        <rect x="8" y="8" width="38" height="16" rx="8" fill="url(#legendaryGradient)"/>
+        <text x="27" y="19" font-family="PingFang SC" font-size="10" fill="#FFFFFF" text-anchor="middle">传奇</text>
+      </g>
+      
+      <!-- 更多勋章提示 -->
+      <g id="moreHint" transform="translate(238, 288)">
+        <rect width="105" height="130" rx="12" fill="#F7F8FA" stroke="#E8E8E8" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="52.5" y="65" font-family="PingFang SC" font-size="14" fill="#999999" text-anchor="middle">还有24个</text>
+        <text x="52.5" y="85" font-family="PingFang SC" font-size="14" fill="#999999" text-anchor="middle">勋章待解锁</text>
+        <text x="52.5" y="110" font-family="PingFang SC" font-size="12" fill="#5FB88F" text-anchor="middle">继续加油 💪</text>
+      </g>
+    </g>
+    
+  </g>
+  
+  <!-- 底部Tab栏 -->
+  <g id="bottomTabBar" transform="translate(0, 728)">
+    <rect width="375" height="84" fill="#FFFFFF"/>
+    <line x1="0" y1="0" x2="375" y2="0" stroke="#E8E8E8" stroke-width="0.5"/>
+    
+    <g id="tab1" transform="translate(62.5, 16)">
+      <circle cx="0" cy="0" r="20" fill="transparent"/>
+      <path d="M-8 -2 A 8 8 0 0 0 -8 2 L -2 2 L -2 8 L 2 8 L 2 2 L 8 2 A 8 8 0 0 0 8 -2 Z" fill="#CCCCCC"/>
+      <text x="0" y="30" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="middle">时间管理</text>
+    </g>
+    
+    <g id="tab2" transform="translate(187.5, 16)">
+      <circle cx="0" cy="0" r="20" fill="transparent"/>
+      <path d="M-6 -8 L-6 8 M6 -8 L6 8 M-8 -6 L8 -6 M-8 6 L8 6" stroke="#CCCCCC" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text x="0" y="30" font-family="PingFang SC" font-size="12" fill="#999999" text-anchor="middle">设置</text>
+    </g>
+    
+    <g id="tab3" transform="translate(312.5, 16)">
+      <circle cx="0" cy="0" r="20" fill="#E8F0ED"/>
+      <circle cx="0" cy="-3" r="4" fill="none" stroke="#5FB88F" stroke-width="2"/>
+      <path d="M-6 8 Q -6 3 0 3 Q 6 3 6 8" fill="none" stroke="#5FB88F" stroke-width="2" stroke-linecap="round"/>
+      <text x="0" y="30" font-family="PingFang SC" font-size="12" fill="#5FB88F" text-anchor="middle">我的</text>
+    </g>
+  </g>
+  
+</svg>
